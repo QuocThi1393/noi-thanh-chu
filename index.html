@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nói thành chữ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#F4F2EE">
+<meta name="description" content="Nói tiếng Việt thành chữ ngay trên điện thoại, không cần mạng.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h10M18 17h2"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.500H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.500h1.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.500l4 4M5 12v6.500A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.500V12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M9 17.500V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.500h5V7M6.5 7l1 13h9l1-13M10 11v5.500M14 11v5.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.500c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6zM9 12l2.2 2.200L15.3 10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.5-6.500z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12" stroke-width="3.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.400l3 3 6-6.4"/></symbol>
+</defs></svg>
+
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="app">
+  <main>
+    <!-- 1. NÓI -->
+    <section id="v-noi" class="view">
+      <header class="hd"><h1>Nói thành chữ</h1><span class="chip" id="chip"><svg><use href="#i-off"/></svg><span id="chipT">Không cần mạng</span></span></header>
+      <div class="note" id="note" hidden><p id="noteT"></p></div>
+      <div class="live" id="live" tabindex="0" aria-label="Chữ vừa nói"><div id="liveIn"></div><p class="hint" id="hint"></p></div>
+      <div class="orbz" id="orbz" data-s="idle" aria-hidden="true">
+        <span class="orb-gw"></span><span class="orb-rp"><i></i><i></i><i></i></span>
+        <span class="orb" id="orb"><i></i><i></i><i></i><b></b></span>
+      </div>
+      <div class="u001" id="cap" data-state="idle">
+        <button class="u001-btn" type="button" id="capB">
+          <span class="u001-sheen" aria-hidden="true"></span>
+          <span class="u001-txt" id="capT">Bắt đầu nói</span>
+          <span class="u001-rec" aria-hidden="true"><i class="dot"></i><span class="tm" id="tm">0:00</span><span class="wv" id="wv"></span><i class="sq"></i></span>
+          <span class="u001-spin" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10"/></svg></span>
+          <span class="u001-done" aria-hidden="true"><b><svg viewBox="0 0 16 16"><use href="#i-check"/></svg></b><span id="okT">Đã lưu</span></span>
+        </button>
+      </div>
+      <p class="sub" id="sub"></p>
+      <div class="acts" id="acts"></div>
+      <span class="sr" id="say" aria-live="polite"></span>
+      <input type="file" id="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.ogg,.opus,.aac,.flac,.webm,.mp4" hidden>
+    </section>
+
+    <!-- 2. ĐÃ LƯU -->
+    <section id="v-luu" class="view" hidden>
+      <header class="hd"><h1>Đã lưu</h1><span class="cnt" id="cnt"></span></header>
+      <label class="find glass"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Tìm trong nội dung" aria-label="Tìm trong nội dung" autocomplete="off"></label>
+      <div class="scroll" id="list"></div>
+    </section>
+
+    <!-- 3. XEM LẠI -->
+    <section id="v-xem" class="view" hidden>
+      <header class="hd"><a class="ib" href="#luu" aria-label="Quay lại"><svg><use href="#i-back"/></svg></a><input id="title" class="title" aria-label="Tên bản ghi" autocomplete="off"><button class="ib" id="del" type="button" aria-label="Xóa bản ghi"><svg><use href="#i-trash"/></svg></button></header>
+      <div class="player glass" id="player" hidden><button type="button" class="pp" id="pp" aria-label="Nghe"><svg><use href="#i-play"/></svg></button><input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="Vị trí đang nghe"><span class="tmr" id="tmr">0:00</span></div>
+      <div class="scroll" id="doc"></div>
+      <div class="acts" id="docActs"></div>
+    </section>
+
+    <!-- 4. TÙY CHỌN -->
+    <section id="v-tuychon" class="view" hidden>
+      <header class="hd"><h1>Tùy chọn</h1></header>
+      <div class="scroll" id="opts">
+        <fieldset class="card glass"><legend>Nói xong thì lưu</legend>
+          <label><input type="radio" name="save" value="both">Chữ và âm thanh</label>
+          <label><input type="radio" name="save" value="text">Chỉ chữ</label>
+          <label><input type="radio" name="save" value="none">Không lưu gì</label></fieldset>
+        <fieldset class="card glass"><legend>Mỗi phần ghi dài tối đa</legend>
+          <label><input type="radio" name="limit" value="10">10 phút</label>
+          <label><input type="radio" name="limit" value="15">15 phút</label>
+          <p>Gần hết giờ app rung nhắc. Bấm ghi tiếp thì phần mới tự nối vào bản ghi cũ.</p></fieldset>
+        <div class="card glass">
+          <label><input type="checkbox" name="awake">Giữ màn hình sáng khi ghi</label>
+          <label><input type="checkbox" name="autocopy">Nói xong tự chép</label></div>
+        <fieldset class="card glass"><legend>Giao diện</legend>
+          <label><input type="radio" name="theme" value="light">Sáng</label>
+          <label><input type="radio" name="theme" value="dark">Tối</label>
+          <label><input type="radio" name="theme" value="auto">Theo máy</label>
+          <label class="sep"><input type="checkbox" name="lite">Giảm hiệu ứng kính (máy yếu)</label></fieldset>
+        <div class="card glass"><p class="row"><b>Bộ tiếng Việt</b><span id="mst"></span></p><p class="row"><b>Bản ghi đang chiếm</b><span id="use"></span></p>
+          <div class="acts in"><button type="button" class="bt" id="exp">Xuất hết ra file chữ</button><button type="button" class="bt" id="wipe">Xóa hết âm thanh</button></div>
+          <p>Bản ghi chỉ nằm trên máy này. Xóa dữ liệu Chrome hoặc đổi máy là mất, nên nhớ xuất ra file nếu cần giữ.</p></div>
+        <div class="card glass" id="inst" hidden><p class="row"><b>Đưa app ra màn hình chính</b></p><div class="acts in"><button type="button" class="bt" id="instB">Cài vào máy</button></div></div>
+        <p class="ver">Phiên bản <span id="ver"></span>. Nhận diện giọng nói: tinyasr của Telegram. <a href="GIAY-PHEP.txt">Giấy phép</a></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav glass" id="nav" aria-label="Các màn hình">
+    <a href="#noi"><svg aria-hidden="true"><use href="#i-mic"/></svg>Nói</a>
+    <a href="#luu"><svg aria-hidden="true"><use href="#i-list"/></svg>Đã lưu</a>
+    <a href="#tuychon"><svg aria-hidden="true"><use href="#i-set"/></svg>Tùy chọn</a>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
